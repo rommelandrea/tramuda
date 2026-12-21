@@ -1,0 +1,94 @@
+// Renovate opens every dependency update PR (Dependabot is used only for alerts).
+// Docs: https://docs.renovatebot.com
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: [
+    'config:best-practices', // pins Docker digests and GitHub Actions SHAs
+    ':semanticCommits',
+    ':semanticCommitTypeAll(deps)',
+    'group:monorepos',
+    'security:openssf-scorecard',
+  ],
+  timezone: 'Europe/Rome',
+  schedule: ['before 7am on monday'],
+  labels: ['dependencies'],
+  prConcurrentLimit: 5,
+  prHourlyLimit: 2,
+  // Same idea as pnpm minimumReleaseAge: let the ecosystem find compromised releases first.
+  minimumReleaseAge: '3 days',
+  internalChecksFilter: 'strict',
+  rangeStrategy: 'pin',
+  postUpdateOptions: ['pnpmDedupe'],
+  lockFileMaintenance: {
+    enabled: true,
+    schedule: ['before 7am on the first day of the month'],
+  },
+  vulnerabilityAlerts: {
+    // Security fixes skip the schedule and the release age.
+    enabled: true,
+    schedule: ['at any time'],
+    minimumReleaseAge: null,
+    labels: ['security'],
+  },
+  osvVulnerabilityAlerts: true,
+  packageRules: [
+    {
+      description: 'Automerge green patch and minor updates (dev and prod) after CI',
+      matchUpdateTypes: ['patch', 'minor', 'pin', 'digest'],
+      matchCurrentVersion: '!/^0/',
+      automerge: true,
+      automergeType: 'pr',
+      platformAutomerge: true,
+    },
+    {
+      description: 'Group the toolchain pinned by mise',
+      matchManagers: ['mise'],
+      groupName: 'toolchain (mise)',
+    },
+    {
+      description: 'Group GitHub Actions',
+      matchManagers: ['github-actions'],
+      groupName: 'GitHub Actions',
+    },
+    {
+      description: 'Group Fastify ecosystem',
+      matchPackageNames: ['fastify', '@fastify/**', 'fastify-plugin'],
+      groupName: 'fastify',
+    },
+    {
+      description: 'Group test tooling',
+      matchPackageNames: ['vitest', '@vitest/**'],
+      groupName: 'vitest',
+    },
+    {
+      description: 'Keep Node in step across mise, the Dockerfile and @types/node: majors need a manual review',
+      matchPackageNames: ['node', '@types/node'],
+      matchUpdateTypes: ['major'],
+      automerge: false,
+      dependencyDashboardApproval: true,
+    },
+    {
+      description: 'Majors are never automerged',
+      matchUpdateTypes: ['major'],
+      automerge: false,
+    },
+  ],
+  customManagers: [
+    {
+      description: 'pnpm version installed in the Dockerfile',
+      customType: 'regex',
+      managerFilePatterns: ['/^docker/.+\\.Dockerfile$/'],
+      matchStrings: ['ARG PNPM_VERSION=(?<currentValue>\\S+)'],
+      depNameTemplate: 'pnpm',
+      datasourceTemplate: 'npm',
+    },
+    {
+      description: 'Node version used as Dockerfile build arg',
+      customType: 'regex',
+      managerFilePatterns: ['/^docker/.+\\.Dockerfile$/'],
+      matchStrings: ['ARG NODE_VERSION=(?<currentValue>\\S+)'],
+      depNameTemplate: 'node',
+      datasourceTemplate: 'node-version',
+    },
+  ],
+}

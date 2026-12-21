@@ -1,0 +1,30 @@
+{
+  "name": "@tramuda/bff",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Backend for frontend: the only public API entry point; composes the microservices",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/main.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "node --conditions=@tramuda/source --watch src/main.ts",
+    "start": "node dist/main.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fastify/helmet": "catalog:",
+    "@tramuda/contracts": "workspace:*",
+    "@tramuda/service-kit": "workspace:*",
+    "fastify": "catalog:",
+    "typebox": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

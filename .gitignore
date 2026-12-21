@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+dist/
+out/
+*.tsbuildinfo
+coverage/
+.angular/
+
+# env and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# tools
+.mise.local.toml
+mise.local.toml
+.DS_Store
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# local AI tool state
+.claude/settings.local.json

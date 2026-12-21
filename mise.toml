@@ -1,0 +1,115 @@
+# mise is the single entry point for this repository: it pins the toolchain
+# and defines every task. Run `mise tasks` to list them.
+# Docs: https://mise.jdx.dev
+
+min_version = "2026.12.0"
+
+[tools]
+node = "26.15.1"
+pnpm = "12.30.1"
+gitleaks = "8.30.1"
+trivy = "0.77.0"
+zizmor = "1.33.1"
+actionlint = "1.7.12"
+hadolint = "2.17.0"
+# helm, kubectl and kind will be added with the Helm chart.
+"aqua:nats-io/natscli" = "0.5.2"
+
+[env]
+_.path = ["./node_modules/.bin"]
+
+
+# ---------------------------------------------------------------- setup
+
+[tasks.setup]
+description = "Install dependencies and git hooks (run once after cloning)"
+run = ["pnpm install", "pnpm exec lefthook install"]
+
+# ---------------------------------------------------------------- dev
+
+[tasks."infra:up"]
+description = "Start local Postgres, NATS (JetStream) and Valkey"
+run = "docker compose -f deploy/compose/compose.dev.yaml up -d --wait"
+
+[tasks."infra:down"]
+description = "Stop the local infrastructure (keeps volumes)"
+run = "docker compose -f deploy/compose/compose.dev.yaml down"
+
+[tasks.dev]
+description = "Run the BFF and every service in watch mode (needs `mise run infra:up`)"
+run = "pnpm --parallel --filter './apps/*' --filter './services/*' run dev"
+
+# ---------------------------------------------------------------- quality
+
+[tasks.format]
+description = "Format and apply safe lint fixes with Biome"
+run = "biome check --write ."
+
+[tasks.lint]
+description = "Lint and format check with Biome (no writes)"
+run = "biome ci ."
+
+[tasks.typecheck]
+description = "Type check the whole workspace with TypeScript project references"
+run = "tsc -b"
+
+[tasks.test]
+description = "Run every unit test with Vitest"
+run = "vitest run"
+
+[tasks."test:changed"]
+description = "Run tests only for packages changed since origin/main and their dependents"
+run = "pnpm --filter '...[origin/main]' --if-present run test"
+
+[tasks.coverage]
+description = "Run every test with coverage"
+run = "vitest run --coverage"
+
+[tasks.build]
+description = "Build every package (tsc -b emits to dist/)"
+run = "tsc -b"
+
+[tasks.clean]
+description = "Remove build output"
+run = "tsc -b --clean"
+
+[tasks.check]
+description = "Fast, deterministic gate to run before declaring work done: lint, types, tests"
+depends = ["lint", "typecheck"]
+run = "vitest run"
+
+# ---------------------------------------------------------------- security
+
+[tasks."sec:secrets"]
+description = "Scan the git history for secrets with gitleaks"
+run = "gitleaks git --redact --no-banner ."
+
+[tasks."sec:deps"]
+description = "Scan dependencies and IaC for known vulnerabilities and misconfigurations with Trivy"
+run = "trivy fs --scanners vuln,misconfig,secret --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed ."
+
+[tasks."sec:workflows"]
+description = "Lint and audit GitHub Actions workflows (actionlint + zizmor)"
+run = ["actionlint", "zizmor --min-severity medium .github/workflows"]
+
+[tasks."sec:dockerfiles"]
+description = "Lint Dockerfiles with hadolint"
+run = "hadolint docker/*.Dockerfile"
+
+[tasks.security]
+description = "Run every local security scan"
+depends = ["sec:secrets", "sec:deps", "sec:workflows", "sec:dockerfiles"]
+
+# ---------------------------------------------------------------- scaffolding
+
+[tasks."new:service"]
+description = "Create a new microservice from the verified template: mise run new:service <name>"
+usage = 'arg "<name>" help="Service name in kebab-case, e.g. transfer"'
+run = "node scripts/new-service.mjs {{usage.name}}"
+
+# ---------------------------------------------------------------- images
+
+[tasks."image:build"]
+description = "Build the container image of one app or service: mise run image:build <path>"
+usage = 'arg "<path>" help="Workspace path, e.g. apps/bff or services/identity"'
+run = "docker build -f docker/node-service.Dockerfile --build-arg WORKSPACE_PATH={{usage.path}} -t tramuda-$(basename {{usage.path}}):dev ."

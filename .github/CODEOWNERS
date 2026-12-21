@@ -1,0 +1,16 @@
+# Every change needs the maintainer's attention. More specific rules below
+# make ownership explicit for the security-sensitive areas.
+*                           @rommelandrea
+
+# Supply chain, CI and repository policy
+/.github/                   @rommelandrea
+/mise.toml                  @rommelandrea
+/pnpm-workspace.yaml        @rommelandrea
+/docker/                    @rommelandrea
+/deploy/                    @rommelandrea
+
+# Security-critical code
+/packages/contracts/        @rommelandrea
+/packages/service-kit/      @rommelandrea
+/apps/bff/                  @rommelandrea
+/SECURITY.md                @rommelandrea
