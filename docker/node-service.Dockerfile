@@ -22,7 +22,7 @@ COPY . .
 RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
     pnpm install --frozen-lockfile --offline \
  && pnpm exec tsc -b "${WORKSPACE_PATH}" \
- && pnpm --filter "./${WORKSPACE_PATH}" deploy --prod --offline /out
+ && pnpm --filter "./${WORKSPACE_PATH}" deploy --prod /out
 
 # Distroless: no shell, no package manager, non-root user (uid 65532)
 FROM gcr.io/distroless/nodejs26-debian13:nonroot AS runtime
