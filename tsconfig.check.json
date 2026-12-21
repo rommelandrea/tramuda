@@ -17,7 +17,8 @@
     "services/*/test",
     "packages/*/src",
     "packages/*/test",
-    "**/vitest.config.ts"
+    "**/vitest.config.ts",
+    "vitest.shared.ts"
   ],
   "exclude": ["**/node_modules", "**/dist"]
 }

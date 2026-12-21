@@ -1,10 +1,8 @@
 import { defineConfig } from 'vitest/config'
+import { sourceResolution } from './vitest.shared.ts'
 
 export default defineConfig({
-  resolve: {
-    // Resolve workspace packages to their TypeScript sources, no build needed.
-    conditions: ['@tramuda/source'],
-  },
+  ...sourceResolution,
   test: {
     projects: [
       'packages/*/vitest.config.ts',
