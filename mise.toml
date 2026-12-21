@@ -50,8 +50,8 @@ description = "Lint and format check with Biome (no writes)"
 run = "biome ci ."
 
 [tasks.typecheck]
-description = "Type check the whole workspace with TypeScript project references"
-run = "tsc -b"
+description = "Type check everything, tests included, without emitting"
+run = "tsc -p tsconfig.check.json"
 
 [tasks.test]
 description = "Run every unit test with Vitest"
@@ -66,7 +66,7 @@ description = "Run every test with coverage"
 run = "vitest run --coverage"
 
 [tasks.build]
-description = "Build every package (tsc -b emits to dist/)"
+description = "Build every package with project references (emits dist/, used by images)"
 run = "tsc -b"
 
 [tasks.clean]
@@ -75,7 +75,7 @@ run = "tsc -b --clean"
 
 [tasks.check]
 description = "Fast, deterministic gate to run before declaring work done: lint, types, tests"
-depends = ["lint", "typecheck"]
+depends = ["lint", "typecheck", "build"]
 run = "vitest run"
 
 # ---------------------------------------------------------------- security

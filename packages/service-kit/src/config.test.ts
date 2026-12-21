@@ -12,7 +12,7 @@ describe('loadConfig', () => {
     expect(Object.isFrozen(config)).toBe(true)
   })
 
-  it('converts strings from the environment', () => {
+  it('coerces strings from the environment', () => {
     const config = loadConfig(baseConfigProperties, { PORT: '8080', TRUST_PROXY: 'true' })
     expect(config.PORT).toBe(8080)
     expect(config.TRUST_PROXY).toBe(true)

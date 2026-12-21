@@ -40,6 +40,7 @@ storage adapter (Azure Blob Storage or local disk; more to come).
 File bytes flow over internal HTTP streaming, never over NATS.
 
 Full design (Italian): [docs/architecture](docs/architecture/architettura.md) ·
+folder tree and Fastify conventions: [repository-structure.md](docs/architecture/repository-structure.md) ·
 decisions: [docs/adr](docs/adr).
 
 ## Repository layout

@@ -192,9 +192,18 @@ catalogs:
     '@commitlint/config-conventional':
       specifier: 21.3.0
       version: 21.3.0
+    '@fastify/error':
+      specifier: 5.0.0
+      version: 5.0.0
     '@fastify/helmet':
       specifier: 13.2.1
       version: 13.2.1
+    '@fastify/type-provider-typebox':
+      specifier: 6.3.1
+      version: 6.3.1
+    '@fastify/under-pressure':
+      specifier: 9.2.2
+      version: 9.2.2
     '@nats-io/transport-node':
       specifier: 3.5.0
       version: 3.5.0
@@ -207,9 +216,15 @@ catalogs:
     close-with-grace:
       specifier: 2.5.0
       version: 2.5.0
+    env-schema:
+      specifier: 8.0.2
+      version: 8.0.2
     fastify:
       specifier: 5.12.10
       version: 5.12.10
+    fastify-plugin:
+      specifier: 6.0.1
+      version: 6.0.1
     lefthook:
       specifier: 2.3.3
       version: 2.3.3
@@ -257,6 +272,9 @@ importers:
       '@fastify/helmet':
         specifier: 'catalog:'
         version: 13.2.1
+      '@fastify/type-provider-typebox':
+        specifier: 'catalog:'
+        version: 6.3.1(ajv-formats@3.0.1)(typebox@1.4.10)
       '@tramuda/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
@@ -266,6 +284,9 @@ importers:
       fastify:
         specifier: 'catalog:'
         version: 5.12.10
+      fastify-plugin:
+        specifier: 'catalog:'
+        version: 6.0.1
       typebox:
         specifier: 'catalog:'
         version: 1.4.10
@@ -298,6 +319,15 @@ importers:
 
   packages/service-kit:
     dependencies:
+      '@fastify/error':
+        specifier: 'catalog:'
+        version: 5.0.0
+      '@fastify/type-provider-typebox':
+        specifier: 'catalog:'
+        version: 6.3.1(ajv-formats@3.0.1)(typebox@1.4.10)
+      '@fastify/under-pressure':
+        specifier: 'catalog:'
+        version: 9.2.2
       '@nats-io/transport-node':
         specifier: 'catalog:'
         version: 3.5.0
@@ -307,9 +337,15 @@ importers:
       close-with-grace:
         specifier: 'catalog:'
         version: 2.5.0
+      env-schema:
+        specifier: 'catalog:'
+        version: 8.0.2
       fastify:
         specifier: 'catalog:'
         version: 5.12.10
+      fastify-plugin:
+        specifier: 'catalog:'
+        version: 6.0.1
       typebox:
         specifier: 'catalog:'
         version: 1.4.10
@@ -514,6 +550,9 @@ packages:
   '@fastify/error@4.3.0':
     resolution: {integrity: sha512-mtIdc4R7HnUMOuUDQgnJkEF+Omr2p3JrSSJ44+RME/eAQ5TqdDy5MvXAjze/RyVHhJckuJKkXnMhKfPmFMKqyA==}
 
+  '@fastify/error@5.0.0':
+    resolution: {integrity: sha512-f4/7r4hRbG3rh8a5psj+li3JqwNMRSz4DXpEFqCXGaftdoC8pKUB1lZrg7jfyLikf29fzln41udh9IiIWZ6V7Q==}
+
   '@fastify/fast-json-stringify-compiler@5.2.0':
     resolution: {integrity: sha512-LPTVA0w4oPITWHAvox9NgI1rDSrjUnjxX6QN5MCb9FY+HqvDsUmgLucbj9eQakqC8lYwO7UgkDPHEQLJNl9vtg==}
 
@@ -528,6 +567,15 @@ packages:
 
   '@fastify/proxy-addr@5.1.3':
     resolution: {integrity: sha512-ptgIgB+abBNTs5lsKNvFaKMCauPaTOE6ZIjxJr3FxCLehmYQQKYGg4srwwNICR9QQlFrYw59jWAo+i9GalVCaw==}
+
+  '@fastify/type-provider-typebox@6.3.1':
+    resolution: {integrity: sha512-N6GDSWcEMiTaqrVRazowVNQ5p/O8kmk/03sHWSytZk7UTt9llxAclFjlSV1q0fl75MjiZ/nL1lEkkxkvvGvecg==}
+    peerDependencies:
+      ajv-formats: ^3.0.1
+      typebox: ^1.1.14
+
+  '@fastify/under-pressure@9.2.2':
+    resolution: {integrity: sha512-89/mvl3fWehCzJMs0o5hYl0kKovH222nSaW/w3T5Uutd/996zLvE75LT46sGSJRCucqhQKecgLc6Qwb88R4u2A==}
 
   '@jridgewell/resolve-uri@3.1.3':
     resolution: {integrity: sha512-lhTtjtoEArWBjismtfS761S9Hlyn+nIZqOZVYoZ1Xn82PMNMVnk+jj/NhC4fAXGTs7ydONcJiR5vyQBTMDu27g==}
@@ -940,6 +988,9 @@ packages:
   env-paths@2.2.1:
     resolution: {integrity: sha512-+h1lkLKhZMTYjog1VEpJNG7NZJWcuc2DDk/qsqSTRRCOXiLjeQ1d1/udrUGhqMxUgAlwKNZ0cf2uqan5GLuS2A==}
     engines: {node: '>=6'}
+
+  env-schema@8.0.2:
+    resolution: {integrity: sha512-s74K92gIRbxlG3KG4CdqQimK1yaFmtrNsBsa+3dsVbtzkE+83L96i3u+HUdAOwjwq54cacaR9FilAU5q/+QdOw==}
 
   error-ex@1.3.4:
     resolution: {integrity: sha512-sqQamAnR14VgCr1A618A3sGrygcpK+HEbenA/HiEAkkUwcZIIB/tgWqHFxWgOyDh4nB4JCRimh79dR5Ywc9MDQ==}
@@ -1679,6 +1730,8 @@ snapshots:
 
   '@fastify/error@4.3.0': {}
 
+  '@fastify/error@5.0.0': {}
+
   '@fastify/fast-json-stringify-compiler@5.2.0':
     dependencies:
       fast-json-stringify: 7.4.2
@@ -1698,6 +1751,16 @@ snapshots:
     dependencies:
       '@fastify/forwarded': 3.1.2
       ipaddr.js: 2.5.0
+
+  '@fastify/type-provider-typebox@6.3.1(ajv-formats@3.0.1)(typebox@1.4.10)':
+    dependencies:
+      ajv-formats: 3.0.1
+      typebox: 1.4.10
+
+  '@fastify/under-pressure@9.2.2':
+    dependencies:
+      '@fastify/error': 4.3.0
+      fastify-plugin: 6.0.1
 
   '@jridgewell/resolve-uri@3.1.3': {}
 
@@ -1971,6 +2034,10 @@ snapshots:
   emoji-regex@10.6.0: {}
 
   env-paths@2.2.1: {}
+
+  env-schema@8.0.2:
+    dependencies:
+      ajv: 8.20.0
 
   error-ex@1.3.4:
     dependencies:

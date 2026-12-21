@@ -27,6 +27,9 @@ Single package: `pnpm --filter @tramuda/<name> test`.
 
 ## Layout
 
+Full tree and the rules of each folder: `docs/architecture/repository-structure.md`
+(read it before creating files or folders).
+
 - `apps/bff` Fastify BFF, the only public API. `apps/web` Angular (later).
 - `services/<name>` one microservice each: one responsibility, its own Postgres
   schema and NATS credentials.
@@ -36,6 +39,10 @@ Single package: `pnpm --filter @tramuda/<name> test`.
 - `docker/` image build, `deploy/` Compose and (later) Helm.
 
 ## Rules
+
+- Fastify: everything is a plugin; shared plugins use fastify-plugin with a
+  name; routes are encapsulated per feature and registered explicitly (no
+  autoload); `buildApp()` never listens, `start()` does. See ADR 0004.
 
 - TypeScript strict, ESM, Node 26. Relative imports end in `.ts`
   (`rewriteRelativeImportExtensions`); only erasable syntax (no enums, no

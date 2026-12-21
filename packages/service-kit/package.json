@@ -20,10 +20,15 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fastify/error": "catalog:",
+    "@fastify/type-provider-typebox": "catalog:",
+    "@fastify/under-pressure": "catalog:",
     "@nats-io/transport-node": "catalog:",
     "@tramuda/contracts": "workspace:*",
     "close-with-grace": "catalog:",
+    "env-schema": "catalog:",
     "fastify": "catalog:",
+    "fastify-plugin": "catalog:",
     "typebox": "catalog:"
   },
   "devDependencies": {

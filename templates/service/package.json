@@ -16,9 +16,11 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fastify/type-provider-typebox": "catalog:",
     "@tramuda/contracts": "workspace:*",
     "@tramuda/service-kit": "workspace:*",
     "fastify": "catalog:",
+    "fastify-plugin": "catalog:",
     "typebox": "catalog:"
   },
   "devDependencies": {

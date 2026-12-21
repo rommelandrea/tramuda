@@ -1,14 +1,22 @@
 # @tramuda/service-kit
 
-Everything a Tramuda process needs so that each service stays small.
+Everything a Tramuda Fastify process needs, so each service stays small.
 
-- `loadConfig(props)`: env vars → validated, frozen config. Unknown or bad
-  values stop the process; error messages never echo values.
-- `createServer()`: Fastify with the global body limit
-  (`MAX_REQUEST_BODY_BYTES`, 2 MiB default), request ids, redacted pino logs,
-  RFC 9457 problem responses, `/health/live` and `/health/ready`.
-- `connectNats()`: NATS connection with readiness check and drain on close.
-- `runServer()`: listen + graceful shutdown (close-with-grace).
+```
+src/
+  config.ts               loadConfig() with env-schema, baseConfigProperties
+  server.ts               createServer(): Fastify + TypeBox type provider + kit plugins
+  start.ts                start(): listen + graceful shutdown + startup failure logging
+  errors.ts               defineError() typed errors (@fastify/error)
+  plugins/
+    error-handler.ts      RFC 9457 problems, 404 handler
+    health.ts             /health/live, /health/ready, app.readiness registry
+    load-shedding.ts      @fastify/under-pressure → 503 problem
+    nats.ts               app.nats, readiness check, drain on close
+test/                     inject() tests of the kit
+```
 
-Rules: no business logic here; anything added must be needed by at least two
-components. Test: `pnpm --filter @tramuda/service-kit test`.
+Rules: no business logic; anything added must be needed by at least two
+components. Infrastructure plugins follow the same pattern as `nats.ts`:
+fastify-plugin with a name, decorate, readiness check, close in `onClose`.
+Test: `pnpm --filter @tramuda/service-kit test`.

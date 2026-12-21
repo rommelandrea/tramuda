@@ -1,30 +1,34 @@
-import helmet from '@fastify/helmet'
-import { InstanceMeta } from '@tramuda/contracts'
-import { createServer } from '@tramuda/service-kit'
-import type { FastifyInstance } from 'fastify'
-import type { BffConfig } from './config.ts'
+import { type App, createServer, natsPlugin } from '@tramuda/service-kit'
+import type { Config } from './config.ts'
+import securityHeaders from './plugins/security-headers.ts'
+import routes from './routes/index.ts'
 
 export const SERVICE_NAME = 'bff'
 
-/** Builds the BFF without connecting to anything, so tests can inject requests. */
-export async function buildApp(config: BffConfig): Promise<FastifyInstance> {
+export interface BuildOptions {
+  config: Config
+  /** Connect to NATS (default true). Tests that do not need it pass false. */
+  nats?: boolean
+}
+
+/**
+ * Builds the BFF: kit (errors, health, limits) → infrastructure plugins →
+ * cross-cutting plugins → routes. Nothing listens here, so tests can inject.
+ * Plugins load on `ready()` or `listen()`, so a dependency that is down fails
+ * inside `start()`, which logs it.
+ */
+export function buildApp({ config, nats = true }: BuildOptions): App {
   const app = createServer({ name: SERVICE_NAME, version: config.TRAMUDA_VERSION, config })
 
-  // The BFF only serves JSON: lock the browser down completely on API responses.
-  await app.register(helmet, {
-    contentSecurityPolicy: {
-      directives: { defaultSrc: ["'none'"], frameAncestors: ["'none'"] },
-    },
-    crossOriginResourcePolicy: { policy: 'same-origin' },
-    referrerPolicy: { policy: 'no-referrer' },
-    strictTransportSecurity: { maxAge: 63_072_000, includeSubDomains: true, preload: false },
-  })
-
-  app.get('/api/v1/meta', { schema: { response: { 200: InstanceMeta } } }, async () => ({
-    name: 'tramuda' as const,
-    version: config.TRAMUDA_VERSION,
-    limits: { maxRequestBodyBytes: config.MAX_REQUEST_BODY_BYTES },
-  }))
+  if (nats) {
+    app.register(natsPlugin, {
+      name: SERVICE_NAME,
+      url: config.NATS_URL,
+      credsFile: config.NATS_CREDS_FILE,
+    })
+  }
+  app.register(securityHeaders)
+  app.register(routes, { config })
 
   return app
 }
