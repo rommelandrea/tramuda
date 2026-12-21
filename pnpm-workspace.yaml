@@ -1,0 +1,44 @@
+packages:
+  - apps/*
+  - services/*
+  - packages/*
+
+# One version of every shared dependency, referenced as "catalog:" in package.json.
+# Renovate keeps these up to date.
+catalogMode: strict
+catalog:
+  "@biomejs/biome": 2.6.11
+  "@commitlint/cli": 21.3.0
+  "@commitlint/config-conventional": 21.3.0
+  "@fastify/error": 5.0.0
+  "@fastify/helmet": 13.2.1
+  "@fastify/type-provider-typebox": 6.3.1
+  "@fastify/under-pressure": 9.2.2
+  "@nats-io/transport-node": 3.5.0
+  "@types/node": 26.6.12
+  "@vitest/coverage-v8": 5.1.2
+  close-with-grace: 2.5.0
+  env-schema: 8.0.2
+  fastify: 5.12.10
+  fastify-plugin: 6.0.1
+  lefthook: 2.3.3
+  typebox: 1.4.10
+  typescript: 7.1.2
+  vitest: 5.1.2
+
+# Supply chain hardening
+# - a freshly published (possibly compromised) version is not installed for 3 days
+minimumReleaseAge: 4320
+# - never accept a version whose publish provenance got weaker than before
+trustPolicy: no-downgrade
+# - transitive dependencies may not come from git or tarball URLs
+blockExoticSubdeps: true
+# - install scripts are denied unless explicitly allowed here
+strictDepBuilds: true
+allowBuilds:
+  lefthook: true
+
+# Every workspace dependency must be declared with workspace:*
+linkWorkspacePackages: false
+saveWorkspaceProtocol: rolling
+engineStrict: true
